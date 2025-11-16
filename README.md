@@ -23,12 +23,7 @@ O projeto foi organizado utilizando a estrutura padrão do Maven.
     ├── main/java/padroescomportamentais/templatemethod/
     │   └── ProcessadorDePedido.java              # Classe Abstrata
     │   └── PedidoClienteComum.java               
-    │   └── PedidoClienteVIP.java           
-    │   └── PedidoEstadoPago.java               
-    │   └── PedidoEstadoEmPreparacao.java               
-    │   └── PedidoEstadoEnviado.java               
-    │   └── PedidoEstadoEntregue.java               
-    │   └── PedidoEstadoCancelado.java               
+    │   └── PedidoClienteVIP.java                       
     └── test/java/padroescomportamentais/templatemethod/
         └── PedidoClienteComumTest.java  
         └── PedidoClienteVIPTest.java  
@@ -40,4 +35,5 @@ O projeto foi organizado utilizando a estrutura padrão do Maven.
 ### Tecnologias Utilizadas
 - Java 11: Linguagem de programação principal.
 - Maven 3.8+: Ferramenta de automação de build e gerenciamento de dependências.
+
 - JUnit 5: Framework para a escrita e execução de testes unitários
