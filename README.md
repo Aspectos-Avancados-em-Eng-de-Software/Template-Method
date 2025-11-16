@@ -1,18 +1,18 @@
-# Implementação do Padrão de Projeto: State
+# Implementação do Padrão de Projeto:  Template Method
 
-O Padrão State (Estado) é um padrão de projeto comportamental que permite que um objeto altere seu comportamento quando seu estado interno muda, parecendo que o objeto mudou de classe.
+O Padrão Template Method (Método Modelo) é um padrão de projeto comportamental que define o esqueleto de um algoritmo em uma superclasse, mas permite que as subclasses redefinam certas etapas do algoritmo sem alterar a estrutura.
 
-Este padrão é ideal para cenários onde a lógica de negócio é fortemente dependente do estado do objeto, eliminando a necessidade de grandes estruturas condicionais e centralizando o comportamento de cada estado em classes separadas.
+Este padrão é ideal para cenários onde há uma sequência de passos fixa para a execução de uma tarefa, mas a implementação de um ou mais desses passos varia entre as diferentes subclasses. Ele garante a consistência da estrutura do algoritmo (o "template") enquanto permite a flexibilidade nas partes variáveis.
 
-## Cenário Aplicado: Sistema de Pedidos
-Para esta implementação, foi escolhido o cenário de um Sistema de Pedidos, onde um pedido passa por um fluxo de estados bem definido:
-
-Novo → Pago → Em Preparação → Enviado → Entregue (ou Cancelado em qualquer etapa anterior à entrega)
+## Cenário Aplicado: Processamento de Pedidos
+Para esta implementação, foi escolhido o cenário de Processamento de Pedidos de E-commerce, onde o fluxo de validação e cálculo de valor final de um pedido varia conforme o tipo de cliente (Comum ou VIP).
 
 Os componentes principais do padrão, adaptados ao cenário, são:
-- **Contexto (Pedido):** O objeto que detém o estado de interesse. Ele mantém uma referência para o objeto de estado atual (PedidoEstado) e delega a ele todas as requisições que dependem do estado
-- **Interface/Classe Abstrata de Estado (PedidoEstado):** Define a interface comum para todos os estados
-- **Estados Concretos (PedidoEstadoNovo, PedidoEstadoPago, etc...):** Implementam o comportamento específico de cada estado e definem as transições válidas para o próximo estado
+- **Classe Abstrata (ProcessadorDePedido):** Define o método modelo (processar()) que estabelece a ordem dos passos (cálculo, validação, relatório). Contém a lógica comum (calcularValorFinal() com implementação padrão) e o método primitivo abstrato (validarPedido())
+- **Método Modelo (Template Method):** O método processar() na classe abstrata que define a sequência de execução
+- **Métodos Primitivos (Primitive Operations):** Métodos abstratos como validarPedido() que as subclasses devem implementar
+- **Métodos Concretos (Hook Methods):** Métodos como getTipoCliente() e a implementação padrão de calcularValorFinal() que podem ser sobrescritos pelas subclasses para adicionar ou modificar o comportamento
+- **Classes Concretas (PedidoClienteComum, PedidoClienteVIP):** Implementam os métodos primitivos e sobrescrevem os métodos concretos para fornecer a lógica específica de cada tipo de cliente (diferentes regras de validação e aplicação de taxa/desconto)
 
 ### Estrutura do Projeto
 O projeto foi organizado utilizando a estrutura padrão do Maven.
@@ -20,21 +20,22 @@ O projeto foi organizado utilizando a estrutura padrão do Maven.
 ```
 ├──pom.xml
 └──src/
-    ├── main/java/padroescomportamentais/state/
-    │   └── Pedido.java                     # Contexto
-    │   └── PedidoEstado.java               # Interface
-    │   └── PedidoEstadoNovo.java           
+    ├── main/java/padroescomportamentais/templatemethod/
+    │   └── ProcessadorDePedido.java              # Classe Abstrata
+    │   └── PedidoClienteComum.java               
+    │   └── PedidoClienteVIP.java           
     │   └── PedidoEstadoPago.java               
     │   └── PedidoEstadoEmPreparacao.java               
     │   └── PedidoEstadoEnviado.java               
     │   └── PedidoEstadoEntregue.java               
     │   └── PedidoEstadoCancelado.java               
-    └── test/java/padroescomportamentais/state/
-        └── PedidoTest.java  
+    └── test/java/padroescomportamentais/templatemethod/
+        └── PedidoClienteComumTest.java  
+        └── PedidoClienteVIPTest.java  
 ```
 
 ### Diagrama
-![Diagrama State](diagrama_state.png)
+![Diagrama Template_Method](diagrama_template_method.png)
 
 ### Tecnologias Utilizadas
 - Java 11: Linguagem de programação principal.
